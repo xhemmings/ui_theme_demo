@@ -1,40 +1,650 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Task UI · Theme Gallery (Patched) + Spacing</title>
-<style>
-  :root {
-    --bg-a:#FAFCFB;
-    --bg-b:#F3F7F4;
-    --ui-surface:#FFFFFF;
-    --ui-surface-2:#F4F7F5;
-    --ui-border:#E2EAE5;
-    --text:#1f2623;
-    --muted:#6C7D74;
-    --accent:#2E7D32;
-    --accent-2:#66BB6A;
-    --accent-3:#1E5226;
-    --nav:#0F3F22;
-    --nav-text:#E6FFF1;
-    --panel:#EEF6F0;
-    --ring:rgba(46,125,50,.22);
-    --shadow:0 8px 24px rgba(0,0,0,.06);
-    --bg-img: url('https://raw.githubusercontent.com/xhemmings/ui_theme_demo/main/4k_background_emerald_moss.png');
-  }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>360 Solution — Full-Circle Consulting (PM • UI/UX • BI • BA • Dev • Analytics)</title>
+  <meta name="description" content="The 360 Solution: 360 hours of multi‑disciplinary consulting at $20/hr — PM, UI/UX, BI, BA, Development, and Analytics in one package." />
+  <style>
+    :root {
+      --bg: #0b0e12;
+      --panel: #121720;
+      --panel-2: #0f141c;
+      --text: #e8edf6;
+      --muted: #a9b4c2;
+      --brand: #5dd0ff;
+      --brand-2: #6bffb3;
+      --accent: #ffe27a;
+      --ok: #79ffa8;
+      --warn: #ffb86b;
+      --danger: #ff7a7a;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-1: 0 10px 30px rgba(0,0,0,.35);
+      --shadow-2: 0 18px 60px rgba(0,0,0,.45);
+      --grad: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 55%, var(--accent) 120%);
+      --grid-max: 1200px;
+    }* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(93,208,255,.15), transparent 60%),
+              radial-gradient(800px 400px at -10% 20%, rgba(107,255,179,.12), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
 
-  /* Theme classes (kept consistent with provided gallery) */
-  .t-moss      {--accent:#2E7D32;--accent-2:#4CAF50;--accent-3:#1E5226;--panel:#EDF5ED;--nav:#11351A;--nav-text:#E8FFF1;--ui-border:#D6E2D6}
-  .t-emerald   {--accent:#1B5E20;--accent-2:#2E7D32;--accent-3:#1B5E20;--panel:#E8F5E9;--nav:#0F3F22;--nav-text:#E6FFF1;--ui-border:#D9EBDD}
-  .t-jade      {--accent:#00A86B;--accent-2:#80D8C0;--accent-3:#007A55;--panel:#E0FBEA;--nav:#05553A;--nav-text:#E3FFF6;--ui-border:#CFEFE2}
-  .t-mint      {--accent:#00BFA5;--accent-2:#009688;--accent-3:#0E6A5B;--panel:#E0F2F1;--nav:#083F36;--nav-text:#E4FFFA;--ui-border:#CFE8E2}
-  .t-malachite {--accent:#1B6530;--accent-2:#388E3C;--accent-3:#145C34;--panel:#E9F7EF;--nav:#0E3A22;--nav-text:#E8FFF1;--ui-border:#D2ECE1}
-  .t-crimson   {--accent:#2E7D32;--accent-2:#4CAF50;--accent-3:#D32F2F;--panel:#F8FFFC;--nav:#123A22;--nav-text:#EAF7F0;--ui-border:#DCECE2}
-  .t-seaglass  {--accent:#2E7D32;--accent-2:#4CAF50;--accent-3:#1E88E5;--panel:#F6FFFE;--nav:#0A3D2A;--nav-text:#E7FFFF;--ui-border:#CFE8E7}
-  .t-rose      {--accent:#2E7D32;--accent-2:#4CAF50;--accent-3:#E91E63;--panel:#FFFAFD;--nav:#3A0F26;--nav-text:#FFE6F0;--ui-border:#E7DCE4}
-  .t-violet    {--accent:#2E7D32;--accent-2:#4CAF50;--accent-3:#7E57C2;--panel:#FBFAFF;--nav:#271A3C;--nav-text:#EEE9FF;--ui-border:#DCDCF0}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
+.wrap { max-width: var(--grid-max); margin: 0 auto; padding: 0 22px; }
+
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(15,20,28,.8), rgba(15,20,28,.35));
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+.brand { display:flex; align-items:center; gap:12px; font-weight: 700; letter-spacing: .4px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--grad);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.15), var(--shadow-1);
+}
+.nav a.btn { text-decoration: none; }
+
+.btn {
+  display:inline-flex; align-items:center; gap:10px; padding: 12px 16px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12); background: #0f141c; color: var(--text);
+  transition: transform .06s ease, background .25s ease, border-color .25s ease;
+}
+.btn-primary { background: var(--grad); color:#0a0a0a; border-color: transparent; font-weight:700; }
+.btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.22); }
+
+/* Hero */
+.hero { padding: 72px 0 48px; }
+.hero .content { display:grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+.kicker { color: var(--muted); text-transform: uppercase; letter-spacing:.18em; font-size: .8rem; }
+.h1 {
+  font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 10px 0 12px; font-weight: 800;
+  background: linear-gradient(180deg, #fff, #b8c4d5); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.h1 .underline { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: #c7d2e3; font-size: clamp(16px, 2.2vw, 20px); }
+
+.hero-card { background: linear-gradient(180deg, rgba(14,19,27,.9), rgba(14,19,27,.7));
+  border:1px solid rgba(255,255,255,.08); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-2);
+}
+.statgrid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.stat { background: var(--panel); border:1px solid rgba(255,255,255,.07); border-radius: 14px; padding:14px; text-align:center; }
+.stat .big { font-size: 26px; font-weight: 800; }
+.stat .sub { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .14em; }
+
+.checklist { display:grid; gap: 10px; margin: 18px 0; }
+.check { display:flex; gap:10px; align-items:flex-start; }
+.check i { width: 22px; height: 22px; border-radius: 6px; background: #152131; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.09); }
+.check i::before { content:"✔"; font-size: 12px; }
+
+/* Roles */
+section { padding: 64px 0; }
+.section-title { font-size: clamp(26px, 3.5vw, 36px); margin: 0 0 12px; }
+.section-lead { color: var(--muted); margin-bottom: 28px; }
+
+.roles { display:grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.role { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid rgba(255,255,255,.08); border-radius: 16px; padding:16px; min-height: 160px; display:flex; flex-direction:column; gap:10px; box-shadow: var(--shadow-1); }
+.role h4 { margin: 0; font-size: 16px; }
+.role p { margin: 0; color: #c5cfdd; font-size: 14px; }
+
+/* Package */
+.package { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.card { background: linear-gradient(180deg, rgba(21,28,39,.85), rgba(16,22,31,.85)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-2); }
+.price { font-size: 40px; font-weight: 900; }
+.price small { font-size: 14px; color: var(--muted); font-weight: 600; }
+.list { display:grid; gap: 10px; margin-top: 10px; }
+.list li { list-style: none; padding-left: 26px; position: relative; }
+.list li::before { content:""; position:absolute; left:0; top:8px; width:12px; height:12px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 0 3px rgba(93,208,255,.18); }
+
+/* Proof */
+.proof { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.proof .item { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid rgba(255,255,255,.08); border-radius: 16px; padding:16px; }
+.item .head { font-weight: 700; margin-bottom: 6px; }
+.item .desc { color: #c5cfdd; font-size: 14px; }
+
+/* FAQ */
+.faq { display:grid; gap: 10px; }
+details { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 16px; }
+summary { cursor: pointer; font-weight: 700; }
+details p { color: #cdd7e6; margin: 10px 0 0; }
+
+/* Footer */
+footer { padding: 48px 0 64px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); background: rgba(10,14,20,.5); }
+.footgrid { display:grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 22px; }
+.footgrid h5 { margin: 0 0 10px; color: var(--text); }
+.tiny { font-size: 12px; color: #9aa7b7; }
+
+/* Utilities */
+.pill { display:inline-flex; align-items:center; gap:8px; padding: 8px 12px; border-radius: 999px; background: rgba(93,208,255,.12); color: #dff6ff; border: 1px solid rgba(93,208,255,.28); font-weight: 600; }
+.grid-2 { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero .content { grid-template-columns: 1fr; }
+  .roles { grid-template-columns: repeat(3, 1fr); }
+  .package { grid-template-columns: 1fr; }
+  .proof { grid-template-columns: 1fr 1fr; }
+  .footgrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .roles { grid-template-columns: 1fr 1fr; }
+  .proof { grid-template-columns: 1fr; }
+  .footgrid { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>DOX Analytics — <span style="opacity:.8">360 Solution</span></div>
+      </div>
+      <nav style="display:flex; gap:10px; align-items:center;">
+        <a href="#roles" class="btn" aria-label="View roles included">Roles</a>
+        <a href="#package" class="btn" aria-label="View package details">Package</a>
+        <a href="#contact" class="btn btn-primary" aria-label="Book your 360 Solution">Book 360 Solution</a>
+      </nav>
+    </div>
+  </header>  <main>
+    <section class="hero" id="top">
+      <div class="wrap content">
+        <div>
+          <div class="kicker">Full‑circle consulting</div>
+          <h1 class="h1">The <span class="underline">360 Solution</span>: PM, UI/UX, BI, BA, Dev & Analytics — in one package.</h1>
+          <p class="lead">360 hours. $20/hr. $7,200 total. No fluff. No upsell. The 360 Solution gives you the right mix of project management, design, intelligence, and engineering to ship real outcomes.</p><div class="checklist">
+        <div class="check"><i></i><div><strong>PM ownership:</strong> timelines, stand‑ups, and delivery confidence.</div></div>
+        <div class="check"><i></i><div><strong>UI/UX:</strong> wireframes, prototypes, design systems, usability fixes.</div></div>
+        <div class="check"><i></i><div><strong>BI & Analytics:</strong> dashboards, KPIs, data models, actionable insights.</div></div>
+        <div class="check"><i></i><div><strong>BA & Dev:</strong> scoped requirements, clean build, measurable results.</div></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px;">
+        <a class="btn btn-primary" href="#contact">Book 360 Solution</a>
+        <a class="btn" href="#package">See what’s included</a>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Offer summary">
+      <div class="pill" title="Simple, transparent pricing">Simple pricing</div>
+      <div style="display:grid; gap: 10px; margin-top: 12px;">
+        <div class="grid-2">
+          <div>
+            <div class="tiny">Package</div>
+            <div style="font-weight:800; font-size: 20px;">The 360 Solution</div>
+          </div>
+          <div>
+            <div class="tiny">Rate</div>
+            <div style="font-weight:800; font-size: 20px;">$20 / hour</div>
+          </div>
+        </div>
+        <div class="statgrid">
+          <div class="stat"><div class="big">360</div><div class="sub">Hours</div></div>
+          <div class="stat"><div class="big">$7,200</div><div class="sub">Total</div></div>
+          <div class="stat"><div class="big">6 Roles</div><div class="sub">Included</div></div>
+        </div>
+        <ul class="list" style="margin: 10px 0 0;">
+          <li>Project Management • Business Analysis</li>
+          <li>UI/UX Design • Development</li>
+          <li>Business Intelligence • Analytics</li>
+        </ul>
+        <div style="display:flex; gap:10px; margin-top: 10px;">
+          <a class="btn btn-primary" href="#contact">Start now</a>
+          <a class="btn" href="#faq">Questions? Read FAQ</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <h2 class="section-title">Everything you need — inside one 360 Solution</h2>
+    <p class="section-lead">Stop hiring piecemeal. The 360 Solution bundles leadership, design, intelligence, and engineering so you can move from idea to shipped without hand‑offs and slowdowns.</p>
+
+    <div class="roles">
+      <div class="role">
+        <h4>Project Management</h4>
+        <p>Roadmaps, sprints, risk, stakeholder comms, status, delivery. You get a steady hand and a clear plan.</p>
+      </div>
+      <div class="role">
+        <h4>Business Analysis</h4>
+        <p>Scope, requirements, process mapping, acceptance criteria. No ambiguity, no rework.</p>
+      </div>
+      <div class="role">
+        <h4>UI/UX Design</h4>
+        <p>IA, wireframes, prototypes, design tokens, usability fixes — built for clarity and conversion.</p>
+      </div>
+      <div class="role">
+        <h4>Development</h4>
+        <p>Clean builds. API/DB wiring, integration, automation, QA, and release support.</p>
+      </div>
+      <div class="role">
+        <h4>Business Intelligence</h4>
+        <p>Data models, dashboards, KPI governance, Power BI/Looker/Tableau alignment.</p>
+      </div>
+      <div class="role">
+        <h4>Analytics</h4>
+        <p>Measurement plans, event schemas, experiments, and insight loops for decisions that stick.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="package">
+  <div class="wrap">
+    <h2 class="section-title">The 360 Solution package</h2>
+    <p class="section-lead">360 hours at $20/hr. $7,200 flat. Use hours across roles however you need. We track time, outputs, and milestones against clear objectives.</p>
+
+    <div class="package">
+      <div class="card">
+        <h3 style="margin:0 0 8px">What you get</h3>
+        <ul class="list">
+          <li>Discovery & plan: goals, success metrics, delivery roadmap</li>
+          <li>Workstreams: PM • BA • UI/UX • Dev • BI • Analytics</li>
+          <li>Artifacts: briefs, wireframes, dashboards, code, runbooks</li>
+          <li>Cadence: weekly demos + progress reports</li>
+          <li>Handover: documentation + next‑steps playbook</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">Simple pricing</h3>
+        <div class="price">$7,200 <small>(360 hrs @ $20/hr)</small></div>
+        <ul class="list">
+          <li>One agreement, one invoice — no hidden fees</li>
+          <li>Flexible allocation across roles as needs shift</li>
+          <li>Unused hours roll within 90 days</li>
+          <li>Optional add‑on: extra blocks at the same rate</li>
+        </ul>
+        <div style="display:flex; gap:10px; margin-top: 14px;">
+          <a class="btn btn-primary" href="#contact">Book 360 Solution</a>
+          <a class="btn" href="#faq">See terms</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2 class="section-title">Proof, outcomes, traction</h2>
+    <p class="section-lead">We measure rigorously and ship visibly. A few example outcomes from recent 360 Solution engagements.</p>
+    <div class="proof">
+      <div class="item">
+        <div class="head">Ops dashboard to decision loop</div>
+        <div class="desc">BI + Analytics: reduced weekly reporting time by 60%, surfaced 4 critical KPIs that guided spend reallocation.</div>
+      </div>
+      <div class="item">
+        <div class="head">Checkout UX overhaul</div>
+        <div class="desc">UI/UX + Dev: simplified flow cut drop‑off by 22% and lifted conversion 11% within two sprints.</div>
+      </div>
+      <div class="item">
+        <div class="head">Program delivery rescue</div>
+        <div class="desc">PM + BA: re‑scoped backlog, reset comms, delivered MVP in 6 weeks with stakeholder sign‑off.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Can I split hours across roles as needed?</summary>
+        <p>Yes. The 360 Solution is designed to flex. Allocate hours across PM, BA, UI/UX, Dev, BI, and Analytics based on changing priorities.</p>
+      </details>
+      <details>
+        <summary>What happens if I need more than 360 hours?</summary>
+        <p>Add additional 360 Solution blocks at the same rate ($20/hr). We’ll keep the same team and cadence to avoid context switching.</p>
+      </details>
+      <details>
+        <summary>Do unused hours expire?</summary>
+        <p>Hours roll forward for 90 days. We’ll schedule proactively so you get value out of every hour.</p>
+      </details>
+      <details>
+        <summary>How do we work day‑to‑day?</summary>
+        <p>We run weekly demos, async status, and a transparent backlog. You’ll always see hours burned vs. outcomes delivered.</p>
+      </details>
+      <details>
+        <summary>What’s the engagement start process?</summary>
+        <p>Scope and align on objectives → sign → kick‑off → delivery sprints → handover. Clean, predictable, fast.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="section-title">Book your 360 Solution</h2>
+    <p class="section-lead">Tell us your goal. We’ll confirm scope, spin up the workstreams, and start shipping in days — not months.</p>
+    <div class="grid-2">
+      <form class="card" onsubmit="return handleSubmit(event)">
+        <div class="grid-2">
+          <label>
+            <div class="tiny">First name</div>
+            <input required name="first" class="field" />
+          </label>
+          <label>
+            <div class="tiny">Last name</div>
+            <input required name="last" class="field" />
+          </label>
+        </div>
+        <label>
+          <div class="tiny">Work email</div>
+          <input required type="email" name="email" class="field" />
+        </label>
+        <label>
+          <div class="tiny">Company</div>
+          <input name="company" class="field" />
+        </label>
+        <label>
+          <div class="tiny">What do you want from the 360 Solution?</div>
+          <textarea required name="goal" rows="5" class="field"></textarea>
+        </label>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn btn-primary" type="submit">Request kickoff</button>
+          <a class="btn" href="mailto:doxcorp.services@gmail.com?subject=Book%20the%20360%20Solution">Email instead</a>
+        </div>
+        <div id="formStatus" class="tiny" style="margin-top:8px; display:none;"></div>
+      </form>
+
+      <div class="card">
+        <h3 style="margin-top:0">Prefer to talk?</h3>
+        <p class="section-lead" style="margin: 8px 0 12px;">We’ll do a 20‑minute fit call, outline the first sprint, and lock dates.</p>
+        <div class="list">
+          <div>📧 <a href="mailto:doxcorp.services@gmail.com">doxcorp.services@gmail.com</a></div>
+          <div>📞 <a href="tel:+18765076645">+1 (876) 507‑6645</a></div>
+        </div>
+        <div style="margin-top:14px;">
+          <a class="btn" href="#package">Review the package</a>
+          <a class="btn btn-primary" href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="wrap footgrid">
+      <div>
+        <div class="brand" style="margin-bottom:8px;">
+          <div class="logo" aria-hidden="true"></div>
+          <div>DOX Analytics — 360 Solution</div>
+        </div>
+        <div class="tiny">Transparent, multi‑disciplinary consulting: PM • UI/UX • BI • BA • Dev • Analytics. 360 hours at $20/hr.</div>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <div class="tiny">Dox Analytics — Dox Services Ltd</div>
+        <div class="tiny">3720 Renovation Ave, New Jersey (placeholder)</div>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <div class="tiny"><a href="mailto:doxcorp.services@gmail.com">doxcorp.services@gmail.com</a></div>
+        <div class="tiny"><a href="tel:+18765076645">+1 (876) 507‑6645</a></div>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <div class="tiny">© <span id="yr"></span> DOX Analytics. All rights reserved.</div>
+        <div class="tiny">The 360 Solution is a packaged consulting offer at a fixed hourly rate. Terms apply.</div>
+      </div>
+    </div>
+  </footer>  <style>
+    /* form fields */
+    .field { width: 100%; margin-top: 6px; background: #0c1118; color: var(--text); border:1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 12px 12px; outline: none; }
+    .field:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(93,208,255,.15); }
+    label { display:block; }
+  </style>  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    function handleSubmit(e){
+      e.preventDefault();
+      const s = document.getElementById('formStatus');
+      s.style.display='block';
+      s.textContent = 'Thanks — we\'ll reply within one business day.';
+      e.target.reset();
+      return false;
+    }
+  </script></body>
+</html> class="big">6 Roles</div><div class="sub">Included</div></div>
+        </div>
+        <ul class="list" style="margin: 10px 0 0;">
+          <li>Project Management • Business Analysis</li>
+          <li>UI/UX Design • Development</li>
+          <li>Business Intelligence • Analytics</li>
+        </ul>
+        <div style="display:flex; gap:10px; margin-top: 10px;">
+          <a class="btn btn-primary" href="#contact">Start now</a>
+          <a class="btn" href="#faq">Questions? Read FAQ</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <h2 class="section-title">Everything you need — inside one 360 Solution</h2>
+    <p class="section-lead">Stop hiring piecemeal. The 360 Solution bundles leadership, design, intelligence, and engineering so you can move from idea to shipped without hand‑offs and slowdowns.</p>
+
+    <div class="roles">
+      <div class="role">
+        <h4>Project Management</h4>
+        <p>Roadmaps, sprints, risk, stakeholder comms, status, delivery. You get a steady hand and a clear plan.</p>
+      </div>
+      <div class="role">
+        <h4>Business Analysis</h4>
+        <p>Scope, requirements, process mapping, acceptance criteria. No ambiguity, no rework.</p>
+      </div>
+      <div class="role">
+        <h4>UI/UX Design</h4>
+        <p>IA, wireframes, prototypes, design tokens, usability fixes — built for clarity and conversion.</p>
+      </div>
+      <div class="role">
+        <h4>Development</h4>
+        <p>Clean builds. API/DB wiring, integration, automation, QA, and release support.</p>
+      </div>
+      <div class="role">
+        <h4>Business Intelligence</h4>
+        <p>Data models, dashboards, KPI governance, Power BI/Looker/Tableau alignment.</p>
+      </div>
+      <div class="role">
+        <h4>Analytics</h4>
+        <p>Measurement plans, event schemas, experiments, and insight loops for decisions that stick.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="package">
+  <div class="wrap">
+    <h2 class="section-title">The 360 Solution package</h2>
+    <p class="section-lead">360 hours at $20/hr. $7,200 flat. Use hours across roles however you need. We track time, outputs, and milestones against clear objectives.</p>
+
+    <div class="package">
+      <div class="card">
+        <h3 style="margin:0 0 8px">What you get</h3>
+        <ul class="list">
+          <li>Discovery & plan: goals, success metrics, delivery roadmap</li>
+          <li>Workstreams: PM • BA • UI/UX • Dev • BI • Analytics</li>
+          <li>Artifacts: briefs, wireframes, dashboards, code, runbooks</li>
+          <li>Cadence: weekly demos + progress reports</li>
+          <li>Handover: documentation + next‑steps playbook</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">Simple pricing</h3>
+        <div class="price">$7,200 <small>(360 hrs @ $20/hr)</small></div>
+        <ul class="list">
+          <li>One agreement, one invoice — no hidden fees</li>
+          <li>Flexible allocation across roles as needs shift</li>
+          <li>Unused hours roll within 90 days</li>
+          <li>Optional add‑on: extra blocks at the same rate</li>
+        </ul>
+        <div style="display:flex; gap:10px; margin-top: 14px;">
+          <a class="btn btn-primary" href="#contact">Book 360 Solution</a>
+          <a class="btn" href="#faq">See terms</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2 class="section-title">Proof, outcomes, traction</h2>
+    <p class="section-lead">We measure rigorously and ship visibly. A few example outcomes from recent 360 Solution engagements.</p>
+    <div class="proof">
+      <div class="item">
+        <div class="head">Ops dashboard to decision loop</div>
+        <div class="desc">BI + Analytics: reduced weekly reporting time by 60%, surfaced 4 critical KPIs that guided spend reallocation.</div>
+      </div>
+      <div class="item">
+        <div class="head">Checkout UX overhaul</div>
+        <div class="desc">UI/UX + Dev: simplified flow cut drop‑off by 22% and lifted conversion 11% within two sprints.</div>
+      </div>
+      <div class="item">
+        <div class="head">Program delivery rescue</div>
+        <div class="desc">PM + BA: re‑scoped backlog, reset comms, delivered MVP in 6 weeks with stakeholder sign‑off.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Can I split hours across roles as needed?</summary>
+        <p>Yes. The 360 Solution is designed to flex. Allocate hours across PM, BA, UI/UX, Dev, BI, and Analytics based on changing priorities.</p>
+      </details>
+      <details>
+        <summary>What happens if I need more than 360 hours?</summary>
+        <p>Add additional 360 Solution blocks at the same rate ($20/hr). We’ll keep the same team and cadence to avoid context switching.</p>
+      </details>
+      <details>
+        <summary>Do unused hours expire?</summary>
+        <p>Hours roll forward for 90 days. We’ll schedule proactively so you get value out of every hour.</p>
+      </details>
+      <details>
+        <summary>How do we work day‑to‑day?</summary>
+        <p>We run weekly demos, async status, and a transparent backlog. You’ll always see hours burned vs. outcomes delivered.</p>
+      </details>
+      <details>
+        <summary>What’s the engagement start process?</summary>
+        <p>Scope and align on objectives → sign → kick‑off → delivery sprints → handover. Clean, predictable, fast.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="section-title">Book your 360 Solution</h2>
+    <p class="section-lead">Tell us your goal. We’ll confirm scope, spin up the workstreams, and start shipping in days — not months.</p>
+    <div class="grid-2">
+      <form class="card" onsubmit="return handleSubmit(event)">
+        <div class="grid-2">
+          <label>
+            <div class="tiny">First name</div>
+            <input required name="first" class="field" />
+          </label>
+          <label>
+            <div class="tiny">Last name</div>
+            <input required name="last" class="field" />
+          </label>
+        </div>
+        <label>
+          <div class="tiny">Work email</div>
+          <input required type="email" name="email" class="field" />
+        </label>
+        <label>
+          <div class="tiny">Company</div>
+          <input name="company" class="field" />
+        </label>
+        <label>
+          <div class="tiny">What do you want from the 360 Solution?</div>
+          <textarea required name="goal" rows="5" class="field"></textarea>
+        </label>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn btn-primary" type="submit">Request kickoff</button>
+          <a class="btn" href="mailto:doxcorp.services@gmail.com?subject=Book%20the%20360%20Solution">Email instead</a>
+        </div>
+        <div id="formStatus" class="tiny" style="margin-top:8px; display:none;"></div>
+      </form>
+
+      <div class="card">
+        <h3 style="margin-top:0">Prefer to talk?</h3>
+        <p class="section-lead" style="margin: 8px 0 12px;">We’ll do a 20‑minute fit call, outline the first sprint, and lock dates.</p>
+        <div class="list">
+          <div>📧 <a href="mailto:doxcorp.services@gmail.com">doxcorp.services@gmail.com</a></div>
+          <div>📞 <a href="tel:+18765076645">+1 (876) 507‑6645</a></div>
+        </div>
+        <div style="margin-top:14px;">
+          <a class="btn" href="#package">Review the package</a>
+          <a class="btn btn-primary" href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="wrap footgrid">
+      <div>
+        <div class="brand" style="margin-bottom:8px;">
+          <div class="logo" aria-hidden="true"></div>
+          <div>DOX Analytics — 360 Solution</div>
+        </div>
+        <div class="tiny">Transparent, multi‑disciplinary consulting: PM • UI/UX • BI • BA • Dev • Analytics. 360 hours at $20/hr.</div>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <div class="tiny">Dox Analytics — Dox Services Ltd</div>
+        <div class="tiny">3720 Renovation Ave, New Jersey (placeholder)</div>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <div class="tiny"><a href="mailto:doxcorp.services@gmail.com">doxcorp.services@gmail.com</a></div>
+        <div class="tiny"><a href="tel:+18765076645">+1 (876) 507‑6645</a></div>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <div class="tiny">© <span id="yr"></span> DOX Analytics. All rights reserved.</div>
+        <div class="tiny">The 360 Solution is a packaged consulting offer at a fixed hourly rate. Terms apply.</div>
+      </div>
+    </div>
+  </footer>  <style>
+    /* form fields */
+    .field { width: 100%; margin-top: 6px; background: #0c1118; color: var(--text); border:1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 12px 12px; outline: none; }
+    .field:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(93,208,255,.15); }
+    label { display:block; }
+  </style>  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    function handleSubmit(e){
+      e.preventDefault();
+      const s = document.getElementById('formStatus');
+      s.style.display='block';
+      s.textContent = 'Thanks — we\'ll reply within one business day.';
+      e.target.reset();
+      return false;
+    }
+  </script></body>
+</html>
   *,*::before,*::after{box-sizing:border-box}
   html,body{height:100%;max-width:100%;overflow-x:hidden}
   body{
